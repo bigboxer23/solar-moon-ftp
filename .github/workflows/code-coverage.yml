@@ -13,12 +13,12 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
-        distribution: 'adopt'
+        distribution: 'temurin'
         java-version: '21'
         
     - name: Configure Maven for GitHub Packages
@@ -40,7 +40,7 @@ jobs:
       run: mvn clean verify
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: target/site/jacoco/jacoco.xml
